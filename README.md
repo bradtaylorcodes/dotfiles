@@ -54,11 +54,11 @@ per machine, after Neovim has installed its plugins:
 
 ```sh
 brew install jq fzf    # jq is needed by smart-splits' herdr script
-herdr plugin link ~/.local/share/nvim/lazy/smart-splits.nvim
+herdr plugin link ~/.local/share/nvim/lazy/smart-splits-backend-herdr
 herdr plugin link ~/.config/herdr/plugins/last-workspace
 ```
 
-The smart-splits link makes `ctrl+h/j/k/l` move between herdr panes and Neovim
+The smart-splits backend link makes `ctrl+h/j/k/l` move between herdr panes and Neovim
 splits. The `last-workspace` plugin (in this repo) remembers workspace focus so
 `prefix+L` can switch back to the previous workspace.
 
