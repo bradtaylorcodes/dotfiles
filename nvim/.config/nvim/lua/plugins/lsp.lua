@@ -60,6 +60,8 @@ return {
           ['js/ts'] = {
             implicitProjectConfig = {
               checkJs = true,
+              -- don't flag untyped props in JS projects without a jsconfig
+              strict = false,
             },
           },
         },
