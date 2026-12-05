@@ -2,6 +2,17 @@ return {
   'tpope/vim-rhubarb',
   'tpope/vim-fugitive',
   {
+    'sindrets/diffview.nvim',
+    cmd = { 'DiffviewOpen', 'DiffviewClose', 'DiffviewFileHistory' },
+    keys = {
+      { '<leader>gd', '<cmd>DiffviewOpen<CR>', desc = 'Diffview open' },
+      { '<leader>gD', '<cmd>DiffviewClose<CR>', desc = 'Diffview close' },
+      { '<leader>gf', '<cmd>DiffviewFileHistory %<CR>', desc = 'File history' },
+      { '<leader>gl', '<cmd>DiffviewFileHistory<CR>', desc = 'Repo history' },
+    },
+    opts = {},
+  },
+  {
     'lewis6991/gitsigns.nvim',
     opts = {
       signs = {

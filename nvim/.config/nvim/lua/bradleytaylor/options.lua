@@ -54,3 +54,6 @@ opt.showmode = false
 opt.updatetime = 250
 
 opt.cmdheight = 1
+
+-- diff: better alignment and word-level highlights within changed lines
+opt.diffopt = { 'internal', 'filler', 'closeoff', 'indent-heuristic', 'algorithm:histogram', 'linematch:60', 'inline:word' }
