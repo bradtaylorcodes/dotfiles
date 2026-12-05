@@ -62,5 +62,19 @@ workspace_id=$("$herdr" workspace list |
 if [[ -n "$workspace_id" ]]; then
   "$herdr" workspace focus "$workspace_id" >/dev/null
 else
-  "$herdr" workspace create --cwd "$selected" --label "$label" --focus >/dev/null
+  # New workspaces get a fixed tab layout: ai, nvim (running nvim), commands.
+  # The workspace's initial tab becomes "ai"; the rest are added unfocused so
+  # "ai" stays active.
+  created=$("$herdr" workspace create --cwd "$selected" --label "$label" --no-focus)
+  workspace_id=$(jq -r '.result.workspace.workspace_id' <<<"$created")
+  first_tab_id=$(jq -r '.result.tab.tab_id' <<<"$created")
+
+  "$herdr" tab rename "$first_tab_id" ai >/dev/null
+
+  nvim_tab=$("$herdr" tab create --workspace "$workspace_id" --cwd "$selected" --label nvim --no-focus)
+  "$herdr" pane run "$(jq -r '.result.root_pane.pane_id' <<<"$nvim_tab")" nvim >/dev/null
+
+  "$herdr" tab create --workspace "$workspace_id" --cwd "$selected" --label commands --no-focus >/dev/null
+
+  "$herdr" workspace focus "$workspace_id" >/dev/null
 fi
