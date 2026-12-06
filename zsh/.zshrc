@@ -52,3 +52,7 @@ done
 unset plugin_dirs plugin dir
 
 eval "$(starship init zsh)"
+
+# Added by flyctl installer
+export FLYCTL_INSTALL="$HOME/.fly"
+export PATH="$FLYCTL_INSTALL/bin:$PATH"
