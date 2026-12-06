@@ -65,6 +65,18 @@ return {
             },
           },
         },
+        handlers = {
+          -- drop "implicitly has an 'any' type, but a better type may be inferred" hints,
+          -- which tsserver reports in place of errors when strict is off
+          ['textDocument/publishDiagnostics'] = function(err, result, ctx)
+            if result then
+              result.diagnostics = vim.tbl_filter(function(d)
+                return not (type(d.code) == 'number' and d.code >= 7043 and d.code <= 7050)
+              end, result.diagnostics)
+            end
+            vim.lsp.handlers['textDocument/publishDiagnostics'](err, result, ctx)
+          end,
+        },
       },
       eslint = {
         on_attach = function(client, bufnr)
