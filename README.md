@@ -15,7 +15,7 @@ nvim/.config/nvim/             # Neovim config (lazy.nvim); see nvim/.config/nvi
 wezterm/.config/wezterm/       # WezTerm terminal config
 starship/.config/starship.toml # prompt config
 herdr/.config/herdr/           # herdr terminal workspace manager config
-claude/.claude/                # Claude Code CLAUDE.md and status line script
+claude/.claude/                # Claude Code CLAUDE.md, status line script, skills
 scripts/.local/scripts/        # helper scripts added to PATH (gs, herdr-sessionizer)
 ```
 
@@ -108,4 +108,13 @@ file once per machine:
   "type": "command",
   "command": "bash ~/.claude/statusline-command.sh"
 }
+```
+
+### Herdr skill
+
+`claude/.claude/skills/herdr/SKILL.md` is the agent skill bundled with Herdr,
+captured from `herdr --skill`. Refresh it after upgrading Herdr:
+
+```sh
+herdr --skill > ~/personal/dotfiles/claude/.claude/skills/herdr/SKILL.md
 ```
