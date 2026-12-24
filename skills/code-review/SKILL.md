@@ -9,7 +9,22 @@ Leave everything as it is: files, commits, PR comments and issues. The user deci
 
 ## 1. Set the scope
 
-Use what the user named. Otherwise review everything since the branch left the default branch, including uncommitted and new files. If there is nothing to review, stop and say so.
+By default, review everything that differs from `main` (or the repo's default branch): the branch's commits, uncommitted edits and new files. Fetch first, then compare from where the branch left it, so newer work on `main` stays out:
+
+```sh
+git diff $(git merge-base origin/main HEAD)
+```
+
+When the user names a different scope, use that instead:
+
+- **"since two commits ago"**: `git diff HEAD~2`, which also includes uncommitted edits
+- **"since `<commit, tag or branch>`"**: the same, from that point
+- **"just the last commit"**: `git show HEAD`
+- **"only what I haven't committed"**: `git diff HEAD`, plus new files
+- **a PR**: its own diff against its base branch
+- **a file or folder**: the default scope, limited to that path
+
+If their words could mean two different scopes, pick the likelier one and say which. If there is nothing to review, stop and say so.
 
 Find the issue or spec from the user's message, the PR, the commits or the branch name, and read it.
 
