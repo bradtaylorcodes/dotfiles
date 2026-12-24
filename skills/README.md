@@ -21,3 +21,4 @@ Skills here are written by me. When one borrows from someone else's, note it:
 | Skill   | Source                                                  |
 | ------- | ------------------------------------------------------- |
 | `herdr` | Vendored unmodified from `herdr --skill`; don't edit it |
+| `pr`    | Before/after evidence and risk from Matt Pocock's `pr`   |
