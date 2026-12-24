@@ -46,7 +46,9 @@ exec zsh
 are opt-in per machine — e.g. skip `wezterm` on a headless Fedora box.
 
 To remove a package's symlinks: `stow -D -t ~ <package>`. To re-link after
-moving files within a package: `stow -R -t ~ <package>`.
+moving files within a package: `stow -R -t ~ <package>`. The `skills` package is
+the exception: it links into two other directories, so use the commands in
+[`skills/README.md`](skills/README.md) instead.
 
 Package installation (Homebrew, WezTerm, Neovim, etc.) is currently manual.
 
