@@ -15,7 +15,8 @@ nvim/.config/nvim/             # Neovim config (lazy.nvim); see nvim/.config/nvi
 wezterm/.config/wezterm/       # WezTerm terminal config
 starship/.config/starship.toml # prompt config
 herdr/.config/herdr/           # herdr terminal workspace manager config
-claude/.claude/                # Claude Code CLAUDE.md, status line script, skills
+claude/.claude/                # Claude Code CLAUDE.md, status line script
+skills/                        # my agent skills (Claude Code + Codex); see skills/README.md
 scripts/.local/scripts/        # helper scripts added to PATH (gs, herdr-sessionizer)
 ```
 
@@ -31,8 +32,12 @@ mkdir -p ~/personal
 git clone https://github.com/bradtaylorcodes/dotfiles.git ~/personal/dotfiles
 cd ~/personal/dotfiles
 
+mkdir -p ~/.claude/skills ~/.agents/skills
 stow -t ~ zsh nvim starship scripts herdr claude    # core packages
 stow -t ~ wezterm                                   # skip on a headless box
+
+stow -t ~/.claude/skills skills                     # skills for Claude Code
+stow -t ~/.agents/skills skills                     # same skills for Codex
 
 exec zsh
 ```
@@ -112,9 +117,9 @@ file once per machine:
 
 ### Herdr skill
 
-`claude/.claude/skills/herdr/SKILL.md` is the agent skill bundled with Herdr,
+`skills/herdr/SKILL.md` is the agent skill bundled with Herdr,
 captured from `herdr --skill`. Refresh it after upgrading Herdr:
 
 ```sh
-herdr --skill > ~/personal/dotfiles/claude/.claude/skills/herdr/SKILL.md
+herdr --skill > ~/personal/dotfiles/skills/herdr/SKILL.md
 ```
