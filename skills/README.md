@@ -6,7 +6,8 @@ place to edit them; Claude Code and Codex both read them through symlinks.
 After adding, renaming or removing a skill, relink:
 
 ```sh
-stow -R -t ~/.claude/skills skills && stow -R -t ~/.agents/skills skills
+stow -R -t ~/.claude/skills skills
+stow -R -t ~/.agents/skills skills
 ```
 
 Edits to an existing skill are live without relinking.
@@ -25,3 +26,4 @@ Skills here are written by me. When one borrows from someone else's, note it:
 | `grill` | Rounds and recommended answers from Matt Pocock's `grilling` |
 | `grill-with-docs` | Glossary and ADR ideas from Matt Pocock's `domain-modeling` |
 | `code-review` | Separate issue and standards checks from Matt Pocock's `code-review` |
+| `adversarial-review` | Reviewing with the other company's model from poteto's `adversarial-review` |
