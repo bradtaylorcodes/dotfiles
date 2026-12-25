@@ -17,7 +17,7 @@ Check for uncommitted work that isn't part of this and keep it out of your commi
 
 Make the smallest change that fully does what was asked. Follow the patterns already in the code. Leave unrelated problems alone and mention them at the end.
 
-Use the `tdd` skill to decide what deserves a test and to write those test-first. Type-check and run the related tests as you go.
+Build logic and bug fixes with the `tdd` skill's red-green cycles. Type-check and run the related tests as you go. Leave its "Cut back" step until the work is proven.
 
 ## 3. Prove it
 
@@ -25,13 +25,15 @@ Run the repo's full set of checks once. Then use the change the way a person wou
 
 If something can't be checked, say so. If a check was already failing before you started, say that too.
 
+Then do `tdd`'s "Cut back" step, and make sure what's left still passes.
+
 ## 4. Review it
 
 Commit, then run the `code-review` skill. It only reports, so the fixes are yours to make:
 
 - Fix every valid **must fix**, with the smallest change that solves it.
 - Fix an **optional** one only when it makes the code simpler or safer at little cost.
-- Add a test a reviewer asks for only if it passes the two questions in `tdd`.
+- Add a test a reviewer asks for only if it would survive `tdd`'s "Cut back" step.
 
 Rerun the checks the fixes affect, and commit.
 
@@ -40,6 +42,6 @@ Rerun the checks the fixes affect, and commit.
 Stop here without pushing. Tell the user, briefly:
 
 - what works now, and how you proved it
-- the tests you added and what each protects, or that none were needed
+- the tests you kept and what each protects, and roughly how many you deleted
 - anything built differently from the issue, and choices you made
 - findings you didn't fix, and why
