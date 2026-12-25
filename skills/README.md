@@ -29,3 +29,4 @@ Skills here are written by me. When one borrows from someone else's, note it:
 | `adversarial-review` | Reviewing with the other company's model from poteto's `adversarial-review` |
 | `tdd` | One failing test at a time and testing through public entry points from Matt Pocock's `tdd` |
 | `implement` | Build, review, commit flow from Matt Pocock's `implement` |
+| `to-pr` | Stopping before the merge, capped review rounds and PR watching from Theo's `tstack` |
