@@ -48,6 +48,6 @@ Confirm on GitHub that the PR is open, has no conflicts and its checks pass on t
 
 - the PR link, and whether it's **ready to merge** or what's blocking it
 - anything they have to do before or after merging
-- how it was proven, and the tests added, if any
+- how it was proven, and the tests kept, if any
 - review rounds, and findings you rejected with the reason
 - decisions you made for them
