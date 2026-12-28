@@ -17,7 +17,9 @@ skill) already has that name in the target. Remove that copy, then relink.
 
 ## Sources
 
-Skills here are written by me. When one borrows from someone else's, note it:
+Skills here are written by me unless marked as copied. When one borrows from
+someone else's, note it. `LICENSE-mattpocock` covers the ones copied from Matt
+Pocock.
 
 | Skill   | Source                                                  |
 | ------- | ------------------------------------------------------- |
@@ -31,3 +33,6 @@ Skills here are written by me. When one borrows from someone else's, note it:
 | `implement` | Build, review, commit flow from Matt Pocock's `implement` |
 | `to-pr` | Stopping before the merge, capped review rounds and PR watching from Theo's `tstack` |
 | `unslop` | List of AI writing habits from poteto's `unslop` |
+| `teach` | Copied unmodified from `mattpocock/skills` 1.3.1 |
+| `prototype` | Copied unmodified from `mattpocock/skills` 1.3.1 |
+| `writing-for-agents` | Copied unmodified from `mattpocock/skills` 1.3.1 |
