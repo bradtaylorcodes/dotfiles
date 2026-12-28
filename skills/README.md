@@ -36,3 +36,5 @@ Pocock.
 | `teach` | Copied unmodified from `mattpocock/skills` 1.3.1 |
 | `prototype` | Copied unmodified from `mattpocock/skills` 1.3.1 |
 | `writing-for-agents` | Copied unmodified from `mattpocock/skills` 1.3.1 |
+| `codebase-design` | Copied unmodified from `mattpocock/skills` 1.3.1 |
+| `improve-codebase-architecture` | Copied from `mattpocock/skills` 1.3.1, using my `grill-with-docs` in place of his `grilling` and `domain-modeling` |
