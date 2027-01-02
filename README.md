@@ -16,7 +16,7 @@ wezterm/.config/wezterm/       # WezTerm terminal config
 starship/.config/starship.toml # prompt config
 herdr/.config/herdr/           # herdr terminal workspace manager config
 claude/.claude/                # Claude Code CLAUDE.md, status line script
-skills/                        # my agent skills (Claude Code + Codex); see skills/README.md
+skills/                        # my agent skills (Claude Code, Codex, Antigravity); see skills/README.md
 scripts/.local/scripts/        # helper scripts added to PATH (gs, herdr-sessionizer)
 ```
 
@@ -32,12 +32,13 @@ mkdir -p ~/personal
 git clone https://github.com/bradtaylorcodes/dotfiles.git ~/personal/dotfiles
 cd ~/personal/dotfiles
 
-mkdir -p ~/.claude/skills ~/.agents/skills
+mkdir -p ~/.claude/skills ~/.agents/skills ~/.gemini/config/skills
 stow -t ~ zsh nvim starship scripts herdr claude    # core packages
 stow -t ~ wezterm                                   # skip on a headless box
 
 stow -t ~/.claude/skills skills                     # skills for Claude Code
 stow -t ~/.agents/skills skills                     # same skills for Codex
+stow -t ~/.gemini/config/skills skills              # same skills for Antigravity
 
 exec zsh
 ```
@@ -47,7 +48,7 @@ are opt-in per machine — e.g. skip `wezterm` on a headless Fedora box.
 
 To remove a package's symlinks: `stow -D -t ~ <package>`. To re-link after
 moving files within a package: `stow -R -t ~ <package>`. The `skills` package is
-the exception: it links into two other directories, so use the commands in
+the exception: it links into three other directories, so use the commands in
 [`skills/README.md`](skills/README.md) instead.
 
 Package installation (Homebrew, WezTerm, Neovim, etc.) is currently manual.

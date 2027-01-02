@@ -1,13 +1,14 @@
 # skills
 
 My agent skills, one directory per skill: `<name>/SKILL.md`. This is the only
-place to edit them; Claude Code and Codex both read them through symlinks.
+place to edit them; Claude Code, Codex and Antigravity all read them through symlinks.
 
 After adding, renaming or removing a skill, relink:
 
 ```sh
 stow -R -t ~/.claude/skills skills
 stow -R -t ~/.agents/skills skills
+stow -R -t ~/.gemini/config/skills skills
 ```
 
 Edits to an existing skill are live without relinking.
@@ -27,7 +28,7 @@ Pocock.
 | `grill` | Rounds and recommended answers from Matt Pocock's `grilling` |
 | `grill-with-docs` | Glossary and ADR ideas from Matt Pocock's `domain-modeling` |
 | `code-review` | Separate issue and standards checks from Matt Pocock's `code-review` |
-| `adversarial-review` | Reviewing with the other company's model from poteto's `adversarial-review` |
+| `adversarial-review` | Cross-model review across providers, adapted from poteto's `adversarial-review` |
 | `tdd` | One failing test at a time and testing through public entry points from Matt Pocock's `tdd` |
 | `implement` | Build, review, commit flow from Matt Pocock's `implement` |
 | `to-pr` | Stopping before the merge, capped review rounds and PR watching from Theo's `tstack` |

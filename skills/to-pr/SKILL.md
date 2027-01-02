@@ -17,15 +17,15 @@ Look at the branch, uncommitted work, and any open PR. Start from the first step
 - **Not built yet:** run the `implement` skill, deciding for yourself what to test.
 - **Built, but not proven:** do `implement`'s "Prove it" step and commit.
 
-## 2. Review it with the other model
+## 2. Review it with other models
 
 Run the `adversarial-review` skill, then handle the findings by the rules in `implement`'s "Review it" step.
 
-Run another round only if you fixed a **must fix**. Use a fresh reviewer, and tell it what was fixed and what you rejected, with your evidence. Stop after three rounds.
+Run another round only if you fixed a **must fix**. Re-run only the reviewer(s) that raised a must fix, as fresh reviewers, and tell each what was fixed and what you rejected, with your evidence. Stop after three rounds.
 
 Stop and ask the user if a must fix is still open after the last round, or if review fixes are making the change much bigger than what was asked for.
 
-If the other model isn't available, use `code-review` and say so in the handoff.
+If no other model is available, use `code-review` and say so in the handoff.
 
 ## 3. Open the PR
 
