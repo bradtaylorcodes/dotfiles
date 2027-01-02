@@ -116,12 +116,3 @@ file once per machine:
   "command": "bash ~/.claude/statusline-command.sh"
 }
 ```
-
-### Herdr skill
-
-`skills/herdr/SKILL.md` is the agent skill bundled with Herdr,
-captured from `herdr --skill`. Refresh it after upgrading Herdr:
-
-```sh
-herdr --skill > ~/personal/dotfiles/skills/herdr/SKILL.md
-```
